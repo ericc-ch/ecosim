@@ -45,19 +45,22 @@ interface SectorInput {
 - Empty sectors filled with zeros
 - No occlusion - agents see through objects
 
-### Output System (3 outputs)
+### Output System (4 Total Outputs)
 
 ```typescript
 interface AgentOutputs {
   moveX: number;         // -1 to 1 (left/right movement)
   moveY: number;         // -1 to 1 (up/down movement)
   speed: number;         // 0 to 1 (movement intensity)
+  eat: number;           // 0-1 (intent to eat upon collision)
 }
 ```
 
 **Movement Mechanics:**
 - Direction and speed determined by NN outputs
-- Eating occurs through collision detection
+- Eating is an intentional action. If a collision occurs, the `eat` output is checked.
+- If the `eat` output is above a threshold (e.g., >0.5), the agent consumes the target.
+- This allows the NN to decide whether to eat upon contact, differentiating accidental bumps from intentional consumption.
 - Resting = speed output of 0
 
 ## Physical Characteristics
